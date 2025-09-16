@@ -1,0 +1,85 @@
+       {% extends 'AdminTemplate/AdminUI.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% block dashboard-body %}
+
+       <p id="form-desc"><i>This user is Admin</i></p>
+<main class="content">
+  <div class="container-fluid p-0">
+
+    <h1 class="h3 mb-3">Customer Accounts</h1>
+
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title">User Account</h5>
+          <h6 class="card-subtitle text-muted">
+           This table shows the list of all custormer
+          </h6>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">User</th>
+                <th scope="col">email</th>
+                <th scope="col">number</th>
+                <th scope="col">Price Range</th>
+                <th scope="col">Date</th>
+                <th scope="col">Time</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in users %}
+              <tr>
+                <th scope="row">{{ forloop.counter }}</th>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.mobile }}</td>
+
+
+                <td>{{ user.date_of_birth }}</td>
+                <td>{{ user.joining_date }}</td>
+                  <td>    
+                  {% if user.is_active %}       
+
+
+                    <!-- Disable -->
+    <form method="post">
+      {% csrf_token %}
+       <input type="hidden" name="pk" value="{{ user.pk }}">
+      <button type="submit" name="action" value="Disable" class="btn btn-danger">
+        Disable Account
+      </button>
+    </form>
+{% else %}
+                        <!-- Enable -->
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="pk" value="{{ user.pk }}">
+      <button type="submit" name="action" value="Enable" class="btn btn-warning">
+        Enable Account
+      </button>
+    </form>
+{% endif %}
+                  </td>
+                            <td>                      <button type="button" class="btn btn-primary"  aria-haspopup="true" aria-expanded="false"><a href="{% url 'App:Admin_customer_profile' pk=user.id %}" class="templatemo-edit-btn" style="text-decoration: none; color: white;">Details</a></button></td>
+              
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="7" class="text-center">No Users created.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

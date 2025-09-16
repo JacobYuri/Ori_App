@@ -1,0 +1,122 @@
+
+<main class="content">
+  <div class="container-fluid p-0">
+
+    <h1 class="h3 mb-3">Tables</h1>
+
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title">Products Pending Review</h5>
+          <h6 class="card-subtitle text-muted">
+           Listed below are products waiting to be Reviewed and Pending delivery
+          </h6>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">User</th>
+                <th scope="col">Description</th>
+                <th scope="col">Coffin No</th>
+                <th scope="col">Price Range</th>
+                <th scope="col">Date</th>
+                <th scope="col">Time</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for product in products %}
+              {% if product.is_active %}
+              <tr>
+                <th scope="row">{{ forloop.counter }}</th>
+                <td>{{ product.user }}</td>
+                <td>{{ product.Desc }}</td>
+                <td>{{ product.coffin_no }}</td>
+                <td>
+                  {% for value,label in price_choices %}
+                    {% if value == product.Price_range %}
+                      {{ label }}
+                    {% endif %}
+                  {% endfor %}
+                </td>
+                <td>{{ product.date }}</td>
+                <td>{{ product.time }}</td>
+                  <td>                      <button type="button" class="btn btn-primary"  aria-haspopup="true" aria-expanded="false"><a href="     {% url 'App:admin_product_detail' pk=product.id %}" class="templatemo-edit-btn" style="text-decoration: none; color: white;">Details</a></button></td>
+       
+              </tr>
+              {% else %}
+              
+              <tr>
+                <td colspan="7" class="text-center">No products found.</td>
+              </tr>
+              {% endif %}
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+
+        <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title">Products Successfully delivered</h5>
+          <h6 class="card-subtitle text-muted">
+           Listed below are products already Reviewed and delivered successfully 
+          </h6>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">User</th>
+                <th scope="col">Description</th>
+                <th scope="col">Coffin No</th>
+                <th scope="col">Price Range</th>
+                <th scope="col">Date</th>
+                <th scope="col">Time</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for product in products %}
+                  {% if not product.is_active %}
+              <tr>
+                <th scope="row">{{ forloop.counter }}</th>
+                <td>{{ product.user }}</td>
+                <td>{{ product.Desc }}</td>
+                <td>{{ product.coffin_no }}</td>
+                <td>
+                  {% for value,label in price_choices %}
+                    {% if value == product.Price_range %}
+                      {{ label }}
+                    {% endif %}
+                  {% endfor %}
+                </td>
+                <td>{{ product.date }}</td>
+                <td>{{ product.time }}</td>
+                  <td>                      <button type="button" class="btn btn-primary"  aria-haspopup="true" aria-expanded="false"><a href="     {% url 'App:admin_product_detail' pk=product.id %}" class="templatemo-edit-btn" style="text-decoration: none; color: white;">Details</a></button></td>
+       
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="7" class="text-center">No products found.</td>
+              </tr>
+              {% endif %}
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  
+</main>

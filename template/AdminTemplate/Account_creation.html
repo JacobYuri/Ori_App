@@ -1,0 +1,109 @@
+{% extends 'AdminTemplate/AdminUI.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% load widget_tweaks %}
+{% block dashboard-body %}
+<main class="content">
+<div class="container-fluid p-0">
+
+    <div class="mb-3">
+        <h1 class="h3 d-inline align-middle">Create User</h1>
+
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title">User Creation Form</h5>
+                    <h6 class="card-subtitle text-muted">Bootstrap column layout.</h6>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Name and Email -->
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="{{ form.name.id_for_label }}">Name</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}
+                                    <div class="text-danger">{{ form.name.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="{{ form.email.id_for_label }}">Email</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                    <div class="text-danger">{{ form.email.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Password and Confirm Password -->
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="{{ form.password1.id_for_label }}">Password</label>
+                                {{ form.password1 }}
+                                {% if form.password1.errors %}
+                                    <div class="text-danger">{{ form.password1.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="{{ form.password2.id_for_label }}">Confirm Password</label>
+                                {{ form.password2 }}
+                                {% if form.password2.errors %}
+                                    <div class="text-danger">{{ form.password2.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Profile Picture -->
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ form.profile_picture.id_for_label }}">Profile Picture</label>
+                            {{ form.profile_picture }}
+                            {% if form.profile_picture.errors %}
+                                <div class="text-danger">{{ form.profile_picture.errors }}</div>
+                            {% endif %}
+                        </div>
+
+ <!-- employment_status -->
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ form.employment_status.id_for_label }}">Mobile</label>
+                            {{ form.employment_status }}
+                            {% if form.employment_status.errors %}
+                                <div class="text-danger">{{ form.employment_status.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <!-- Mobile -->
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ form.mobile.id_for_label }}">Mobile</label>
+                            {{ form.mobile }}
+                            {% if form.mobile.errors %}
+                                <div class="text-danger">{{ form.mobile.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ form.date_of_birth.id_for_label }}">Date of Birth</label>
+                            {{ form.date_of_birth }}
+                            {% if form.date_of_birth.errors %}
+                                <div class="text-danger">{{ form.date_of_birth.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Create User</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+</main>
+
+{% endblock %}

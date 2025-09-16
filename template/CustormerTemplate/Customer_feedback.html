@@ -1,0 +1,70 @@
+{% extends 'CustormerTemplate/CustomerUI.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% load humanize %}
+{% block dashboard-body %}
+
+<main class="content">
+				<div class="container-fluid p-0">
+
+					<div class="mb-3">
+						<h1 class="h3 d-inline align-middle">Form Layouts</h1><a class="badge bg-primary ms-2" href="https://adminkit.io/pricing/" target="_blank">Pro Component <i class="fas fa-fw fa-external-link-alt"></i></a>
+					</div>
+<div class="row">
+	<div class="col-md-12">
+		<div class="card">
+			<div class="card-header">
+				<h5 class="card-title">Customer Feedback</h5>
+				<h6 class="card-subtitle text-muted">We value your thoughts and rating.</h6>
+			</div>
+			<div class="card-body">
+				<form method="POST" action="">
+					{% csrf_token %}
+
+					<!-- Feedback Textarea -->
+					<div class="mb-3 row">
+						<label for="id_feedback_text" class="col-form-label col-sm-2 text-sm-end">
+							{{ form.feedback_text.label }}
+						</label>
+						<div class="col-sm-10">
+							{{ form.feedback_text }}
+							{% if form.feedback_text.errors %}
+								<div class="text-danger">
+									{{ form.feedback_text.errors }}
+								</div>
+							{% endif %}
+						</div>
+					</div>
+
+					<!-- Rating Select -->
+					<div class="mb-3 row">
+						<label for="id_rating" class="col-form-label col-sm-2 text-sm-end">
+							{{ form.rating.label }}
+						</label>
+						<div class="col-sm-10">
+							{{ form.rating }}
+							{% if form.rating.errors %}
+								<div class="text-danger">
+									{{ form.rating.errors }}
+								</div>
+							{% endif %}
+						</div>
+					</div>
+
+					<!-- Submit Button -->
+					<div class="mb-3 row">
+						<div class="col-sm-10 ms-sm-auto">
+							<button type="submit" class="btn btn-primary">Submit</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+				</div>
+			</main>
+
+{% endblock %}

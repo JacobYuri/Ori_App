@@ -1,0 +1,173 @@
+{% load crispy_forms_tags %}
+{% load static %}
+{% load widget_tweaks %}
+
+
+    <!-- Graveyard Image Card -->
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <div id="graveyard-image" class="card"></div>
+      </div>
+    </div>
+
+
+  <div class="container-fluid p-0">
+
+    <form method="POST" action="">
+      {% csrf_token %}
+
+      <!-- Description -->
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <div class="card custom-card">
+            <div class="card-body">
+              <h3 id="form-title"><b>The Graveyard (Burial Arrangement)</b></h3>
+              <p id="form-desc"><i>This form is intended to assist in customizing burial preparations to people’s preference</i></p>
+              
+             
+          
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Range (Budget Checkboxes) -->
+<div class="row">
+  <div class="col-md-12 text-center">
+    <div class="card custom-card">
+      <div class="card-body">
+        <h3 id="budget-title"><b>Select budget range (K1000 = K100) *</b></h3>
+
+        <!-- Price Range Options -->
+        {% for value, label in price_choices %}
+        <div class="custom-checkbox">
+          <label>
+            <input type="radio" name="Price_range" value="{{ value }}">
+            <span class="checkmark"></span> {{ label }}
+          </label>
+        </div>
+        {% endfor %}
+
+        <!-- Optional Other -->
+<!-- <div class="custom-checkbox">
+  <label for="price_other">
+    <input type="radio" name="Price_range" id="price_other" value="other">
+    <span class="checkmark"></span> Other:
+  </label>
+  <input 
+    type="text" 
+    name="Price_range_other" 
+    id="other-text" 
+    class="form-control mt-2 other-input" 
+    placeholder="Specify your budget">
+</div> -->
+
+      </div>
+    </div>
+  </div>
+</div>
+
+      <!-- Number of Coffins -->
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <div class="card custom-card">
+            <div class="card-body">
+              <h3 id="coffin-title"><b>Select number of coffins</b></h3>
+              {{ form.coffin_no|add_class:"form-control" }}
+            </div>
+          </div>
+        </div>
+      </div>
+          <!-- Contact Frequency -->
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <div class="card custom-card">
+          <div class="card-body">
+            <h3 id="contact-title"><b>Contact frequency for the Graveyard (code/ph#) *</b></h3>
+             {{ form.Contact_descr.label_tag }}
+
+      {{ form.Contact_descr|add_class:"form-control"|attr:"placeholder=Enter description" }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+  <div class="col-md-12 text-center">
+    <div class="card custom-card">
+      <div class="card-body">
+        <h3 id="dob-title"><b>Confirm Your Date of Birth *</b></h3>
+        {{ form.DOB_Conf.label_tag }}
+        {{ form.DOB_Conf|add_class:"form-control" }}
+        
+        <!-- Display DOB errors -->
+        {% if form.DOB_Conf.errors %}
+          <div class="text-danger mt-2">
+            {% for error in form.DOB_Conf.errors %}
+              <p>{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <!-- Display general messages (like attempts left) -->
+        {% if messages %}
+          {% for message in messages %}
+            <div class="text-warning mt-2">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="row">
+  <div class="col-md-12 text-center">
+    <div class="card custom-card">
+      <div class="card-body">
+        <h3 id="dob-title"><b>Confirm Your Date of Birth *</b></h3>
+        {{ form.DOB_Conf.label_tag }}
+        {{ form.DOB_Conf|add_class:"form-control" }}
+      </div>
+        display message errors here
+    </div>
+  </div>
+</div> -->
+      <!-- Submit Button -->
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <div class="card custom-card">
+            <div class="card-body">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Submit</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </form>
+
+  </div>
+
+</main>
+
+<!-- Enable/Disable "Other" text field -->
+<script>
+  // Make sure only the "Other" field sends value when checked
+  const otherRadio = document.getElementById("price_other");
+  const otherInput = document.getElementById("other-text");
+
+  // Disable/enable dynamically
+  document.querySelectorAll("input[name='Price_range']").forEach(radio => {
+    radio.addEventListener("change", function () {
+      if (otherRadio.checked) {
+        otherInput.disabled = false;
+        otherInput.focus();
+      } else {
+        otherInput.disabled = true;
+        otherInput.value = "";
+      }
+    });
+  });
+</script>

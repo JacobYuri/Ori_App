@@ -1,0 +1,115 @@
+{% extends 'AdminTemplate/AdminUI.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% block dashboard-body %}
+<p id="form-desc"><i>Admin Product Details</i></p>
+<p id="form-desc"><i>This is a blocked section</i></p>
+{% for product in products %}
+<div class="card">
+                <div class="card-body m-sm-3 m-md-5">
+                  <div class="mb-4">
+                    <strong>{{product.user.name}} </strong>Order
+                    <br>
+                <strong>Request</strong> is being processed.
+                    <br>
+               
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="text-muted"></div>
+                      <strong></strong>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                      <div class="text-muted">Order Date</div>
+                      <strong>{{product.date}} - {{product.time}}</strong>
+                    </div>
+                  </div>
+
+                  <hr class="my-4">
+
+
+                  <table class="table table-sm">
+                    <thead>
+                      <tr>
+                        <th>Description</th>
+                        <th>Quantity</th>
+                        <th class="text-end">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Coffin</td>
+                        <td>{{product.coffin_no}}</td>
+                        <td class="text-end">K{{product.Price_range}}</td>
+                      </tr>
+
+
+
+                      <tr>
+                        <th>&nbsp;</th>
+                        <th>Total </th>
+                        <th class="text-end">K{{product.Price_range}}</th>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="text-center">
+                    <p class="text-sm">
+                      <strong>Extra note:</strong>
+                      Please send all items at the same time to the shipping address.
+                      Thanks in advance.
+                    </p>
+
+<div class="d-flex justify-content-center gap-3">
+    <!-- Approve -->
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" name="action" value="approve" class="btn btn-primary">
+        {% if product.is_approved %}✅ Approved{% else %}Approved this Request{% endif %}
+      </button>
+    </form>
+
+    <!-- Delete -->
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" name="action" value="delete" class="btn btn-danger">
+        Delete Request
+      </button>
+    </form>
+
+    <!-- Disapprove -->
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" name="action" value="disapprove" class="btn btn-warning">
+        Disapprove Request
+      </button>
+    </form>
+    {% if product.is_active %}
+      <form method="post">
+
+      {% csrf_token %}
+      <button type="submit" name="action" value="Deactivate" class="btn btn-info">
+        Order: Not Delivered❌
+
+      </button>
+      <div>Click to Mark Delivered</div>
+    </form>
+{% else %}
+
+        <form method="post">
+      {% csrf_token %}
+      <button type="submit" name="action" value="Activate" class="btn btn-info">
+        Request Status: Delivered✅
+      </button>
+           <div>Click to unmark Delivered</div>
+    </form>
+{% endif %}
+</div>
+
+</div>
+
+                </div>
+              </div>
+{% endfor %}
+{% endblock %}

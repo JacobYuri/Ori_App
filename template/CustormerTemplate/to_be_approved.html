@@ -1,0 +1,216 @@
+
+
+
+{% if product.is_approved %}
+            <p >✅ Approved! Your request is complete.</p>
+
+            <div class="card text-center">
+    <div class="card-body">
+        <h3>Product: {{ product.Desc }}</h3>
+        <p id="countdown">⏳ Calculating...</p>
+        
+        <!-- Progress Bar -->
+        <div class="progress" style="height: 20px;">
+            <div id="progress-bar" class="progress-bar bg-success" role="progressbar" 
+                 style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card text-center">
+    <div class="card-body">
+        <h3>Product: {{ product.Desc }}</h3>
+        <p id="countdown">⏳ Calculating...</p>
+        
+        <!-- Progress Bar -->
+        <div class="progress" style="height: 20px;">
+            <div id="progress-bar" class="progress-bar bg-success" role="progressbar" 
+                 style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+
+
+
+<div class="card">
+								<div class="card-body m-sm-3 m-md-5">
+									<div class="mb-4">
+										Hello <strong>{{user.name}}</strong>,
+										<br>
+										Please wait, your <strong>Request</strong> is being processed.
+										<br>
+										{{mss}}
+									</div>
+
+									<div class="row">
+										<div class="col-md-6">
+											<div class="text-muted"></div>
+											<strong></strong>
+										</div>
+										<div class="col-md-6 text-md-end">
+											<div class="text-muted">Order Date</div>
+											<strong>{{product.date}} - {{product.time}}</strong>
+										</div>
+									</div>
+
+									<hr class="my-4">
+
+<!-- 									<div class="row mb-4">
+										<div class="col-md-6">
+											<div class="text-muted">Client</div>
+											<strong>
+												Charles Hall
+											</strong>
+											<p>
+												4183 Forest Avenue <br>
+												New York City <br>
+												10011 <br>
+												USA <br>
+												<a href="#">
+													chris.wood@gmail.com
+												</a>
+											</p>
+										</div>
+										<div class="col-md-6 text-md-end">
+											<div class="text-muted">Payment To</div>
+											<strong>
+												AdminKit Demo LLC
+											</strong>
+											<p>
+												354 Roy Alley <br>
+												Denver <br>
+												80202 <br>
+												USA <br>
+												<a href="#">
+													info@adminkit.com
+												</a>
+											</p>
+										</div>
+									</div> -->
+
+									<table class="table table-sm">
+										<thead>
+											<tr>
+												<th>Description</th>
+												<th>Quantity</th>
+												<th class="text-end">Amount</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td>Coffin</td>
+												<td>{{product.coffin_no}}</td>
+												<td class="text-end">K{{product.Price_range}}</td>
+											</tr>
+
+
+
+											<tr>
+												<th>&nbsp;</th>
+												<th>Total </th>
+												<th class="text-end">K{{product.Price_range}}</th>
+											</tr>
+										</tbody>
+									</table>
+
+									<div class="text-center">
+										<p class="text-sm">
+											<strong>Extra note:</strong>
+											Please send all items at the same time to the shipping address.
+											Thanks in advance.
+										</p>
+
+
+    <button class="btn btn-primary">
+      {% if product.is_approved %}
+        ✅ Approved
+      {% else %}
+   Pending Approval
+      {% endif %}
+    </button>
+
+										</a>
+									</div>
+								</div>
+							</div>
+
+						<script>
+    const createdAt = new Date("{{ product.created_at|date:'c' }}");
+    const countdownEl = document.getElementById("countdown");
+    let interval = null;
+
+    // initial approval state
+    let isApproved = {{ product.is_approved|yesno:"true,false" }};
+
+    function updateCountdown() {
+        const now = new Date();
+        const target = new Date(createdAt.getTime() + 60*60*1000); // 1 hour later
+        const diff = target - now;
+
+        if (diff <= 0) {
+            countdownEl.innerHTML = "✅ Your 1-hour wait is over! Expect a phone call.";
+            clearInterval(interval);
+            return;
+        }
+
+        // Pause timer if approved
+        if (isApproved) {
+            countdownEl.innerHTML = "⏸ Timer paused (product approved)";
+            return; // do not decrement or update
+        }
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        countdownEl.innerHTML = `⏳ Time remaining: ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    interval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Optional: poll backend to detect approval change and update isApproved
+    async function checkApproval() {
+        const response = await fetch("/check-approval/{{ product.id }}/");
+        const data = await response.json();
+        isApproved = data.is_approved;
+    }
+
+    setInterval(checkApproval, 5000); // poll every 5 seconds
+</script>
+
+<script>
+    const createdAt = new Date("{{ created_at }}");
+    const countdownEl = document.getElementById("countdown");
+    const progressEl = document.getElementById("progress-bar");
+
+    const totalTime = 60 * 60 * 1000; // 1 hour in milliseconds
+
+    function updateCountdown() {
+        const now = new Date();
+        const target = new Date(createdAt.getTime() + totalTime);
+        const diff = target - now;
+
+        if(diff <= 0) {
+            countdownEl.innerHTML = "✅ Your 1-hour wait is over! Expect a phone call.";
+            progressEl.style.width = "0%";
+            clearInterval(interval);
+            return;
+        }
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        countdownEl.innerHTML = `⏳ Time remaining: ${hours}h ${minutes}m ${seconds}s`;
+
+        // Update progress bar
+        const percent = (diff / totalTime) * 100;
+        progressEl.style.width = `${percent}%`;
+    }
+
+    const interval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+</script>
